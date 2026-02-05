@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Inspection Report (IR)</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<style>
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    margin: 25px;
+}
+h1,h2 { text-align:center; margin:5px 0; }
+table { width:100%; border-collapse:collapse; margin-top:10px; }
+table, th, td { border:1px solid #000; }
+th, td { padding:6px; vertical-align:top; }
+th { background:#f0f0f0; }
+.section { margin-top:20px; font-weight:bold; text-decoration:underline; }
+.no-border td { border:none; padding:4px; }
+input, select, textarea {
+    width:100%;
+    font-size:13px;
+    padding:4px;
+}
+textarea { resize:vertical; }
+img { max-width:150px; max-height:100px; margin-top:5px; }
+button {
+    padding:8px 14px;
+    font-size:14px;
+    margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="report">
+
+<h2>SGS India Pvt. Ltd.</h2>
+<h1>INSPECTION REPORT</h1>
+
+<table class="no-border">
+<tr>
+<td><b>Inspection Report No.:</b>
+<input id="irno" readonly></td>
+
+<td><b>Date:</b>
+<input id="date" readonly></td>
+</tr>
+</table>
+
+<script>
+document.getElementById("date").value = new Date().toISOString().split('T')[0];
+document.getElementById("irno").value =
+"IR-" + new Date().getFullYear() + "-" + Math.floor(1000 + Math.random()*9000);
+</script>
+
+<div class="section">Project Details</div>
+<table>
+<tr><td>Project Name</td><td><input></td></tr>
+<tr><td>Client</td><td><input></td></tr>
+<tr><td>Manufacturer</td><td><input></td></tr>
+<tr><td>Place of Inspection</td><td><input></td></tr>
+</table>
+
+<div class="section">Scope of Inspection & Status</div>
+<table>
+<tr>
+<th>Sr</th>
+<th>Inspection Activity</th>
+<th>Status</th>
+<th>Remarks</th>
+</tr>
+
+<script>
+let activities = [
+"Document Review",
+"Material Inspection",
+"Fabrication Check",
+"Hydro Test",
+"Final Inspection"
+];
+for(let i=0;i<activities.length;i++){
+document.write(`
+<tr>
+<td>${i+1}</td>
+<td>${activities[i]}</td>
+<td>
+<select>
+<option>Completed</option>
+<option>Balance</option>
+<option>Not Offered</option>
+</select>
+</td>
+<td><textarea rows="2"></textarea></td>
+</tr>
+`);
+}
+</script>
+</table>
+
+<div class="section">Photo Upload</div>
+<table>
+<tr>
+<td>Upload Inspection Photos</td>
+<td><input type="file" accept="image/*" multiple></td>
+</tr>
+</table>
+
+<div class="section">Digital Signatures</div>
+<table>
+<tr>
+<td>Inspector Signature</td>
+<td><input type="file" accept="image/*"></td>
+</tr>
+<tr>
+<td>Manufacturer Signature</td>
+<td><input type="file" accept="image/*"></td>
+</tr>
+</table>
+
+<div class="section">Overall Remarks</div>
+<textarea rows="4"></textarea>
+
+<br>
+
+<table class="no-border">
+<tr>
+<td>
+<b>Inspector Name</b><br>
+<input>
+</td>
+<td>
+<b>Manufacturer Representative</b><br>
+<input>
+</td>
+</tr>
+</table>
+
+</div>
+
+<button onclick="downloadPDF()">📄 Download PDF</button>
+
+<script>
+function downloadPDF() {
+    const element = document.getElementById("report");
+    html2pdf().from(element).save("Inspection_Report.pdf");
+}
+</script>
+
+</body>
+</html>
